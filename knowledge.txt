@@ -1,0 +1,20 @@
+GenAI Engineer: needs Python, LLM APIs, prompt engineering, RAG, embeddings, vector databases, evaluation and deployment.
+RAG (retrieval augmented generation) lets an LLM answer using your own documents, which reduces hallucination and keeps answers current.
+Embeddings turn text into vectors so that similar meaning gives similar numbers, which makes semantic search possible.
+Vector databases such as FAISS, Chroma and Pinecone store embeddings and find the nearest ones quickly.
+To reduce hallucination: use RAG, give clear prompts, ground answers in sources, lower the temperature and evaluate outputs.
+Prompt engineering: give the model a role, clear instructions, examples and a fixed output format.
+Evaluation of LLM apps: build a small test set of questions, check answers for accuracy and track scores after every change.
+Data Scientist: needs Python, SQL, statistics, machine learning, data visualization and clear communication of insights.
+Handle missing values: check the pattern, then use median or mean imputation, a flag column or removal, and fit on training data only.
+Overfitting means the model memorizes training data; prevent it with regularization, cross-validation, more data and early stopping.
+Supervised learning uses labeled data for classification and regression; unsupervised learning finds patterns such as clusters.
+Python Developer: needs Python, OOP, Git, APIs, Flask or Django, testing and databases.
+Data Analyst: needs SQL, Excel, Power BI or Tableau, statistics and storytelling with data.
+Machine Learning Engineer: needs Python, ML algorithms, model deployment, APIs, Docker and monitoring.
+Portfolio tip: build 2 or 3 real projects, add a clear README with screenshots, and explain the problem, approach and results.
+Fresher tip: show projects on GitHub, practice mock interviews, and learn one skill deeply before adding more.
+Interview tip: answer with a definition, a simple example, and one trade-off or limitation.
+Learning plan tip: study 1 hour daily, build a small project every 2 weeks, and review notes weekly.
+Resume tip: use short bullet points that start with action verbs and include numbers or results.
+Interview tip: explain every project as problem, solution, result.
