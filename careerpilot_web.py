@@ -298,101 +298,14 @@ JOB_KEYWORDS = {
     "Java Developer": ["java developer", "java engineer", "spring boot"],
 }
 
-# ---- Dancing doll (SVG + CSS animation)
-DOLL_HTML = """
-<style>
-  body { margin:0; background:transparent; font-family:Arial,sans-serif; text-align:center; }
-  .bubble { display:inline-block; max-width:90%; background:#fff; color:#333;
-            border:2px solid #ff7eb6; border-radius:16px; padding:6px 14px;
-            font-weight:bold; font-size:16px; position:relative; word-wrap:break-word;
-            animation:pop 1.2s ease-in-out infinite; margin-bottom:12px; }
-  .bubble:after { content:""; position:absolute; bottom:-10px; left:50%; margin-left:-8px;
-                  border:8px solid transparent; border-top-color:#ff7eb6; border-bottom:0; }
-  @keyframes pop { 0%,100% { transform:scale(1); } 50% { transform:scale(1.07); } }
-  svg { width:100%; max-width:200px; height:auto; overflow:visible; }
-  .body  { animation:bounce .8s ease-in-out infinite; transform-origin:100px 232px; }
-  .head  { animation:tilt 1.6s ease-in-out infinite; transform-origin:100px 112px; }
-  .armR  { animation:wave .6s ease-in-out infinite; transform-origin:118px 122px; }
-  .armL  { animation:wave .6s ease-in-out infinite -.3s; transform-origin:82px 122px; }
-  .legL  { animation:stepL .8s ease-in-out infinite; transform-origin:92px 172px; }
-  .legR  { animation:stepR .8s ease-in-out infinite; transform-origin:108px 172px; }
-  .shadow{ animation:shadow .8s ease-in-out infinite; transform-origin:100px 232px; }
-  .note  { animation:floatup 2.4s ease-in infinite; opacity:0; font-size:22px; fill:#ff5fa2; }
-  .n2 { animation-delay:.8s; } .n3 { animation-delay:1.6s; }
-  @keyframes bounce { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-9px) rotate(3deg); } }
-  @keyframes tilt   { 0%,100% { transform:rotate(-6deg); } 50% { transform:rotate(6deg); } }
-  @keyframes wave   { 0%,100% { transform:rotate(-25deg); } 50% { transform:rotate(25deg); } }
-  @keyframes stepL  { 0%,100% { transform:rotate(10deg); }  50% { transform:rotate(-10deg); } }
-  @keyframes stepR  { 0%,100% { transform:rotate(-10deg); } 50% { transform:rotate(10deg); } }
-  @keyframes shadow { 0%,100% { transform:scaleX(1); } 50% { transform:scaleX(.8); } }
-  @keyframes floatup{ 0% { transform:translateY(0); opacity:0; } 20% { opacity:1; }
-                      100% { transform:translateY(-50px); opacity:0; } }
-</style>
-<div class="bubble">Hello __NAME__! &#128075;</div>
-<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
-  <ellipse class="shadow" cx="100" cy="232" rx="38" ry="6" fill="rgba(0,0,0,.18)"/>
-  <text class="note n1" x="14" y="110">&#9834;</text>
-  <text class="note n2" x="170" y="130">&#9835;</text>
-  <text class="note n3" x="26" y="170">&#9834;</text>
-  <g class="body">
-    <g class="legL"><line x1="92" y1="174" x2="92" y2="218" stroke="#ffd7b5" stroke-width="9" stroke-linecap="round"/>
-      <ellipse cx="92" cy="222" rx="12" ry="6" fill="#e84a7f"/></g>
-    <g class="legR"><line x1="108" y1="174" x2="108" y2="218" stroke="#ffd7b5" stroke-width="9" stroke-linecap="round"/>
-      <ellipse cx="108" cy="222" rx="12" ry="6" fill="#e84a7f"/></g>
-    <g class="armL"><line x1="82" y1="122" x2="48" y2="92" stroke="#ffd7b5" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="46" cy="90" r="6" fill="#ffd7b5"/></g>
-    <polygon points="84,116 116,116 140,180 60,180" fill="#ff5fa2"/>
-    <circle cx="90" cy="150" r="3" fill="#fff"/><circle cx="110" cy="158" r="3" fill="#fff"/>
-    <circle cx="100" cy="138" r="3" fill="#fff"/><circle cx="78" cy="168" r="3" fill="#fff"/>
-    <circle cx="122" cy="170" r="3" fill="#fff"/>
-    <g class="armR"><line x1="118" y1="122" x2="152" y2="92" stroke="#ffd7b5" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="154" cy="90" r="6" fill="#ffd7b5"/></g>
-    <g class="head">
-      <circle cx="66" cy="78" r="13" fill="#6b3f2a"/><circle cx="134" cy="78" r="13" fill="#6b3f2a"/>
-      <rect x="95" y="106" width="10" height="12" fill="#ffd7b5"/>
-      <circle cx="100" cy="82" r="30" fill="#ffd7b5"/>
-      <path d="M70 80 Q68 48 100 48 Q132 48 130 80 Q115 62 100 64 Q85 62 70 80 Z" fill="#6b3f2a"/>
-      <polygon points="100,50 86,42 86,58" fill="#ff5fa2"/><polygon points="100,50 114,42 114,58" fill="#ff5fa2"/>
-      <circle cx="100" cy="50" r="4" fill="#e84a7f"/>
-      <circle cx="89" cy="84" r="3.5" fill="#333"/><circle cx="111" cy="84" r="3.5" fill="#333"/>
-      <circle cx="90" cy="83" r="1.2" fill="#fff"/><circle cx="112" cy="83" r="1.2" fill="#fff"/>
-      <circle cx="80" cy="95" r="5" fill="#ff9eb5" opacity=".6"/><circle cx="120" cy="95" r="5" fill="#ff9eb5" opacity=".6"/>
-      <path d="M91 96 Q100 106 109 96" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    </g>
-  </g>
-</svg>
-"""
-
-# ---- Moving-letters banner "WELCOME FUTURE <job role>"
-BANNER_HTML = """
-<style>
-  body { margin:0; padding-top:20px; background:transparent; font-family:'Segoe UI',Arial,sans-serif; text-align:center; }
-  .line1 { font-size:32px; font-weight:900; letter-spacing:3px; }
-  .line2 { font-size:44px; font-weight:900; letter-spacing:2px; margin-top:2px; }
-  .ch  { display:inline-block; animation:wave 1.2s ease-in-out infinite, rainbow 4s linear infinite; }
-  .emo { display:inline-block; margin-left:10px; animation:wave 1.2s ease-in-out infinite; }
-  .sp  { display:inline-block; width:.35em; }
-  @keyframes wave    { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
-  @keyframes rainbow { from { filter:hue-rotate(0deg); } to { filter:hue-rotate(360deg); } }
-  .skills { margin-top:12px; }
-  .chip { display:inline-block; margin:3px 4px; padding:4px 14px; border-radius:16px; color:#fff;
-          font-size:14px; font-weight:600; opacity:0; transform:translateY(8px);
-          animation:fadein .6s ease forwards; }
-  @keyframes fadein { to { opacity:1; transform:none; } }
-</style>
-<div class="line1">__LINE1__</div>
-<div class="line2">__LINE2__</div>
-<div class="skills">__CHIPS__</div>
-"""
-
 
 # ======================================================================
 # 3. HELPERS  (small tools used by many pages)
 # ======================================================================
 def get_pages():
     """The list of pages in the sidebar. The Evaluation page shows only with ?dev=1."""
-    pages = ["Home", "Roadmap", "Jobs", "Interview Tips", "Try Again",
-             "Career Tips", "Motivation", "Watch and Win", "My Progress"]
+    pages = ["Home", "Roadmap", "Motivation", "Watch and Win", "Interview Tips",
+              "Try Again", "Career Tips", "Jobs", "AI Coach", "My Progress"]
     if st.query_params.get("dev") == "1":
         pages.insert(2, "Evaluation")
     return pages
@@ -412,15 +325,26 @@ def remember(key, default):
     return saved
 
 
+def find_picture(path):
+    """Look for a picture in the app folder and in the images folder."""
+    base = os.path.dirname(os.path.abspath(__file__))
+    name = os.path.basename(path)
+    for p in [path, os.path.join(base, path), os.path.join(base, "images", name), os.path.join(base, name)]:
+        if os.path.exists(p):
+            return p
+    return None
+
+
 def show_photo(path):
-    """Show a picture from the images folder, or a hint if the file is missing."""
-    if os.path.exists(path):
-        st.image(path, width="stretch")
+    """Show a picture (not too big), or a hint if the file is missing."""
+    found = find_picture(path)
+    if found:
+        _, middle, _ = st.columns([1, 8, 1])
+        middle.image(found, width="stretch")
     else:
         st.info(f"Add your picture here: {path}")
 
-
-HEADING_COLORS = ["#FF6B6B", "#FFA94D", "#FFD43B", "#69DB7C", "#38D9A9", "#4DABF7", "#9775FA", "#F783AC"]
+HEADING_COLORS = ["#FF8C00"]
 heading_count = [0]  # starts again from 0 every time the page runs
 
 
@@ -444,8 +368,9 @@ def show_banner(path, ratio=(1, 2, 1)):
 def intro_with_picture(path, title, text):
     """A small picture on the left, a coloured title and an explanation on the right."""
     pic, words = st.columns([1, 2])
-    if os.path.exists(path):
-        pic.image(path, width="stretch")
+    found = find_picture(path)
+    if found:
+        pic.image(found, width="stretch")
     heading(title, 3, words)
     words.markdown(text)
 
@@ -472,11 +397,6 @@ def scroll_to_top():
     )
 
 
-def dancing_doll(name):
-    """Show the dancing doll with a 'Hello <name>!' speech bubble."""
-    components.html(DOLL_HTML.replace("__NAME__", html.escape(name)), height=310)
-
-
 def moving_letters(text, hue_start=0, hue_step=22):
     """Turn text into letters that bounce in a wave and change colour like a rainbow."""
     parts = []
@@ -491,22 +411,8 @@ def moving_letters(text, hue_start=0, hue_step=22):
     return "".join(parts)
 
 
-def skill_banner(role):
-    """Show 'WELCOME FUTURE <role>' with moving coloured letters and the role's skills."""
-    emoji = ROLE_EMOJI.get(role, "🚀")
-    line1 = moving_letters("WELCOME FUTURE")
-    line2 = moving_letters(role, hue_start=180) + f'<span class="emo">{emoji}</span>'
-    chips = "".join(
-        f'<span class="chip" style="background:hsl({(i * 55 + 200) % 360},70%,45%);'
-        f'animation-delay:{0.3 + i * 0.2:.1f}s">{html.escape(pretty(skill))}</span>'
-        for i, skill in enumerate(JOB_ROLES[role])
-    )
-    page = BANNER_HTML.replace("__LINE1__", line1).replace("__LINE2__", line2).replace("__CHIPS__", chips)
-    components.html(page, height=240)
-
-
 def page_header(name, picture, quotes, name_color, quote_color, photo=None):
-    """Top of a page: small picture + 'Hello <name>!' + quote on the left, a photo on the right."""
+    """Top of a page: small picture + 'Welcome <name>!' + quote on the left, a photo on the right."""
     key = "quote_" + quotes[0]
     if key not in st.session_state:
         st.session_state[key] = random.choice(quotes)
@@ -516,22 +422,24 @@ def page_header(name, picture, quotes, name_color, quote_color, photo=None):
         <style>
         @keyframes bounce {{
             0%, 100% {{ transform: translateY(0); }}
-            50% {{ transform: translateY(-12px); }}
+            50% {{ transform: translateY(-6px); }}
         }}
         </style>
-        <div style="text-align:center">
-            <img src="data:image/svg+xml;base64,{image}" style="height:150px; animation:bounce 2s infinite">
-            <h2 style="color:{name_color}">Hello {html.escape(name)}! 👋</h2>
-            <p style="font-size:20px; color:{quote_color}"><i>{st.session_state[key]}</i></p>
+        <div style="text-align:left; margin-bottom:32px">
+            <img src="data:image/svg+xml;base64,{image}" style="height:90px; animation:bounce 2s infinite">
+            <h2 style="color:#FF8C00; margin:4px 0 2px 0; padding:0">Welcome {html.escape(name)}! 👋</h2>
+            <p style="font-size:18px; color:#cbd5e1; margin:0"><i>{st.session_state[key]}</i></p>
         </div>
         """
 
-    if photo and os.path.exists(photo):
-        left, right = st.columns(2, vertical_alignment="center")
+    found = find_picture(photo) if photo else None
+    if found:
+        left, right = st.columns([3, 2], vertical_alignment="top")
         left.markdown(words, unsafe_allow_html=True)
-        right.image(photo, width="stretch")
+        right.image(found, width="stretch")
     else:
         st.markdown(words, unsafe_allow_html=True)
+
 
 
 @st.cache_resource(show_spinner="Loading knowledge base...")
@@ -623,43 +531,177 @@ def show_hero():
     )
 
 
+SKILL_LABELS = {
+    "sql": "SQL", "llm": "LLM", "rag": "RAG", "apis": "APIs", "oops": "OOPs",
+    "mlops": "MLOps", "power bi": "Power BI", "git": "Git",
+}
+
+
+def skill_label(skill):
+    return SKILL_LABELS.get(skill, skill.title())
+
+
+def show_skill_roadmap(profile):
+    role = profile["role"]
+    needed = JOB_ROLES[role]
+    known = [s for s in needed if s in profile["skills"]]
+    missing = [s for s in needed if s not in profile["skills"]]
+
+    st.progress(len(known) / len(needed),
+                text=f"You have {len(known)} of {len(needed)} skills for {role}")
+
+    heading("✅ Skills you already have")
+    if known:
+        for s in known:
+            st.success(f"{skill_label(s)} - done")
+    else:
+        st.info("You have not selected any skills yet.")
+
+    heading("🔲 Skills to learn next")
+    if missing:
+        for s in missing:
+            with st.expander(f"{skill_label(s)} - learning steps", expanded=True):
+                for i, step in enumerate(LEARNING_PLAN.get(s, []), start=1):
+                    st.markdown(f"{i}. {step}")
+    else:
+        st.success("🎉 You have all the skills for this role. Start applying for jobs!")
+
+
+def show_score_cards(profile):
+    needed = JOB_ROLES[profile["role"]]
+    known = [s for s in needed if s in profile["skills"]]
+    percent = round(100 * len(known) / len(needed))
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Career match", f"{percent}%")
+    c2.metric("Skills you have", f"{len(known)} of {len(needed)}")
+    c3.metric("Skills to learn", len(needed) - len(known))
+    c4.metric("Target role", profile["role"])
+
+def show_ai_coach():
+    from genai_features import LLMClient
+
+    profile = st.session_state["profile"]
+    needed = JOB_ROLES[profile["role"]]
+    missing = [skill_label(s) for s in needed if s not in profile["skills"]]
+    known = [skill_label(s) for s in profile["skills"]]
+
+    heading("AI Career Coach 🤖")
+    st.caption("Ask about skills, projects, resume, interviews or jobs. Example: What should I learn first?")
+
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
+        st.error("GEMINI_API_KEY not found. Close and reopen VS Code, then run again.")
+        return
+
+    system = (
+        "You are a friendly, practical career coach for freshers in IT. "
+        f"The user is {profile['name']}, experience: {profile['experience']}, "
+        f"qualification: {profile['qualification']}, location: {profile['location']}. "
+        f"Target role: {profile['role']}. Skills they have: {', '.join(known) or 'none'}. "
+        f"Skills they still need: {', '.join(missing) or 'none'}. "
+        "Give short, clear answers with simple steps. Be honest and encouraging."
+    )
+
+    if "coach_chat" not in st.session_state:
+        st.session_state["coach_chat"] = []
+
+    chat_box = st.container()
+    with chat_box:
+        for msg in st.session_state["coach_chat"]:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["text"])
+
+    with st.container():
+        question = st.chat_input("Ask your career coach...", key="coach_input")
+
+    if question:
+        st.session_state["coach_chat"].append({"role": "user", "text": question})
+        recent = st.session_state["coach_chat"][-6:]
+        prompt = "\n".join(
+            f"{'User' if m['role'] == 'user' else 'Coach'}: {m['text']}" for m in recent
+        ) + "\nCoach:"
+
+        with chat_box:
+            with st.chat_message("user"):
+                st.markdown(question)
+            with st.chat_message("assistant"):
+                with st.spinner("Coach is thinking..."):
+                    try:
+                        reply = LLMClient("Gemini", api_key).ask(prompt, system=system, max_tokens=700)
+                    except Exception as error:
+                        reply = f"AI error: {error}"
+                st.markdown(reply)
+        st.session_state["coach_chat"].append({"role": "assistant", "text": reply})
+
+    if st.session_state["coach_chat"]:
+        if st.button("Clear chat", key="coach_clear"):
+            st.session_state["coach_chat"] = []
+            st.rerun()
+
+
+
 def show_form():
     show_hero()
 
-    with st.form("profile_form"):
-        name = st.text_input("Name")
-        qualification = st.text_input("Qualification", placeholder="B.Tech, B.Sc, MCA ...")
-        experience = st.selectbox("Experience", EXPERIENCE_OPTIONS)
-        location = st.text_input("Preferred job location")
-        skills_text = st.text_area("Your skills (comma separated)", placeholder="Python, SQL, ML")
+    with st.container(border=True):
+        name = st.text_input("Name", key="f_name")
+        qualification = st.text_input("Qualification", placeholder="B.Tech, B.Sc, MCA ...", key="f_qual")
+        experience = st.selectbox("Experience", EXPERIENCE_OPTIONS, key="f_exp")
+        location = st.text_input("Preferred job location", key="f_loc")
+
         role = st.selectbox("Target job role", list(JOB_ROLES), index=None,
-                            placeholder="Choose a job role")
-        submitted = st.form_submit_button("Submit", type="primary")
+                            placeholder="Choose a job role", key="f_role")
+
+        if role:
+            chosen_skills = st.multiselect(
+                f"Skills needed for {role} (select only the skills you already have)",
+                JOB_ROLES[role],
+                format_func=skill_label,
+                key=f"skills_{role}",
+            )
+        else:
+            st.info("👆 Choose your target job role to see its skills.")
+            chosen_skills = []
+
+        submitted = st.button("Submit", type="primary")
 
     if submitted:
         if not name.strip():
             st.error("Please enter your name.")
-        elif not parse_skills(skills_text):
-            st.error("Please enter at least one skill.")
+        elif not role:
+            st.error("Please choose your target job role.")
+        elif not chosen_skills:
+            st.error("Please select at least one skill.")
         else:
             st.session_state["profile"] = {
                 "name": name.strip(),
                 "qualification": qualification.strip(),
                 "experience": experience,
                 "location": location.strip(),
-                "skills": parse_skills(skills_text),
+                "skills": chosen_skills,
                 "role": role,
             }
             st.session_state["scroll_top"] = True
             st.rerun()
 
-
 # ---------------- Sidebar + Home page ----------------
 def show_dashboard(profile):
     skills = profile["skills"]
 
+
+    st.markdown(
+        """
+        <style>
+        .block-container { padding-top: 3.5rem !important; }
+        [data-testid="stSidebarUserContent"] { padding-top: 0.5rem !important; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
     with st.sidebar:
-        st.image("images/logo.png", width="stretch")
+        show_photo("images/logo.png")
         heading("Your profile", 2)
         st.write(f"**Name:** {profile['name']}")
         if profile["qualification"]:
@@ -696,20 +738,18 @@ def show_dashboard(profile):
     if page != "Home":
         return  # the other pages are drawn by the router at the bottom
 
-    title_col, doll_col, pic_col = st.columns([3, 2, 4], vertical_alignment="center")
+    title_col, pic_col = st.columns([4, 3], vertical_alignment="center")
     with title_col:
-        heading(f"Hello {profile['name']}! 👋", 1, title_col)
+        heading(f"Welcome {profile['name']}! 👋", 1, title_col)
         if profile["experience"] == "Fresher":
             st.write("You are a fresher. Let's prepare you for your first IT job!")
         else:
             st.write("You have work experience. Let's improve your career opportunities!")
-    with doll_col:
-        dancing_doll(profile["name"])
+    
     with pic_col:
         if os.path.exists("images/banner_home.jpg"):
             st.image("images/banner_home.jpg", width="stretch")
 
-    skill_banner(role)
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs(
         ["Skill match", "Recommended roles", "Learning plan", "Resume check", "Mock interview"]
@@ -745,13 +785,7 @@ def show_dashboard(profile):
 
     # ---- Tab 3: learning plan
     with tab3:
-        _, missing, _ = compare_with_role(skills, role)
-        if not missing:
-            st.success("No missing skills. Start building projects and applying!")
-        for week, skill in enumerate(missing, 1):
-            with st.expander(f"Week {week} - Learn {pretty(skill)}", expanded=(week == 1)):
-                for task in LEARNING_PLAN.get(skill, [f"Search beginner tutorials for {skill}"]):
-                    st.write("-", task)
+        show_skill_roadmap(profile)
 
     # ---- Tab 4: resume check
     with tab4:
@@ -1279,7 +1313,7 @@ def show_tip_list(title, tips):
     for column, chunk in ((left, tips[:half]), (right, tips[half:])):
         with column:
             for tip in chunk:
-                st.markdown(f'<p style="font-size:21px">{tip}</p>', unsafe_allow_html=True)
+                st.markdown(f'<p style="font-size:17px">{tip}</p>', unsafe_allow_html=True)
 
 
 def show_tips():
@@ -1293,11 +1327,18 @@ def show_retry():
         for tip in RETRY_TIPS:
             st.markdown(f'<p style="font-size:21px">{tip}</p>', unsafe_allow_html=True)
     with right:
-        show_photo("images/retry.jpg")
+        show_photo("retry.png")
 
 
 def show_career_tips():
-    show_tip_list("Passed the interview? Build your career 🏆", CAREER_TIPS)
+    heading("Passed the interview? Build your career 🏆")
+    left, right = st.columns([1, 1])
+    with left:
+        for tip in CAREER_TIPS:
+            st.markdown(f'<p style="font-size:21px">{tip}</p>', unsafe_allow_html=True)
+    with right:
+        show_photo("career.png")
+    
 
 
 # ---------------- Motivation page ----------------
@@ -1440,6 +1481,8 @@ else:
         show_retry()
     elif page == "Career Tips":
         show_career_tips()
+    elif page == "AI Coach":
+        show_ai_coach()
     elif page == "Motivation":
         show_motivation()
     elif page == "Watch and Win":
@@ -1457,3 +1500,10 @@ else:
 
 if st.session_state.pop("scroll_top", False):
     scroll_to_top()
+
+st.divider()
+st.markdown(
+    "<p style='text-align:center; color:#94a3b8; font-size:14px;'>"
+    "CareerPilot_AI · Your career takes flight · Built with Python and Streamlit</p>",
+    unsafe_allow_html=True,
+)    
