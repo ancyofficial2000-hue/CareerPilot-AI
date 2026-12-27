@@ -2,8 +2,7 @@
 
 **Your career takes flight.**
 
-CareerPilot_AI is an AI-powered career guidance web app for freshers who want to start a career in IT. The user picks a target job role, selects the skills they already have, and gets a personal skill match, a learning plan, an AI-generated roadmap, interview practice and a career coach chat.
-
+CareerPilot_AI is an AI-powered career guidance web app for anyone starting or growing a career in IT, especially freshers. The user picks a target job role, selects the skills they already have, and gets a personal skill match, a learning plan, an AI-generated roadmap, interview practice and a career coach chat.
 Built with **Python**, **Streamlit** and **Generative AI (Google Gemini)**.
 
 ---
