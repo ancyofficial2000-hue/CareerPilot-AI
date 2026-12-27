@@ -20,7 +20,7 @@ Built with **Python**, **Streamlit** and **Generative AI (Google Gemini)**.
 
 | Job vacancies |
 |---------------|
-| ![Jobs](screenshots/jobs.png) |
+| ![Jobs](screenshots/jobs (2).png) |
 
 ---
 
