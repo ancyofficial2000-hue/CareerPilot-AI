@@ -434,7 +434,7 @@ def page_header(name, picture, quotes, name_color, quote_color, photo=None):
 
     found = find_picture(photo) if photo else None
     if found:
-        left, right = st.columns([3, 2], vertical_alignment="top")
+        left, right = st.columns([5, 2], vertical_alignment="center")
         left.markdown(words, unsafe_allow_html=True)
         right.image(found, width="stretch")
     else:
@@ -1261,7 +1261,10 @@ def show_jobs(profile):
             "- Time zones may be different, so meetings can be at night in India",
         )
         try:
-            rows = prepare_jobs(remote_job_list(role), profile["skills"], fresher, min_match, sort_by)
+            raw = remote_job_list(role)
+            rows = prepare_jobs(raw, profile["skills"], fresher, min_match, sort_by)
+            st.caption(f"Downloaded {len(fetch_jobs())} jobs · {len(raw)} match the role words · "
+                       f"{len(rows)} left after your filters")
             show_job_cards(rows, "remote")
         except Exception as error:
             st.error(f"Could not load remote jobs right now: {error}")
