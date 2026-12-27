@@ -18,6 +18,10 @@ Built with **Python**, **Streamlit** and **Generative AI (Google Gemini)**.
 |----------|--------------------|
 | ![AI Coach](screenshots/ai_coach.png) | ![Interview](screenshots/interview.png) |
 
+| Job vacancies |
+|---------------|
+| ![Jobs](screenshots/jobs.png) |
+
 ---
 
 ## Features
