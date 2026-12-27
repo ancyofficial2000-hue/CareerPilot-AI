@@ -12,15 +12,15 @@ Built with **Python**, **Streamlit** and **Generative AI (Google Gemini)**.
 
 | Home | Learning plan |
 |------|---------------|
-| ![Home](screenshots/home.png) | ![Learning plan](screenshots/learning_plan.png) |
+| ![Home](screenshots/home.png.png) | ![Learning plan](screenshots/learning_plan.png.png) |
 
 | AI Coach | Interview practice |
 |----------|--------------------|
-| ![AI Coach](screenshots/ai_coach.png) | ![Interview](screenshots/interview.png) |
+| ![AI Coach](screenshots/ai_coach.png.png) | ![Interview](screenshots/interview.png.png) |
 
 | Job vacancies |
 |---------------|
-| ![Jobs](screenshots/jobs.png) |
+| ![Jobs](screenshots/jobs.png.png) |
 
 ---
 
